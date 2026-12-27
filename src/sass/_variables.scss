@@ -1,4 +1,7 @@
-$background-color: #0a2fc4;
-$font-family: Courier new, Courier, Monaco;
-$font-size: 14px;
-$font-color: #fff;
+// Sass-time defaults. Override them with
+// `@use "ncurses-css/src/sass/ncurses" with ($background-color: #000);`
+// or change the --nc-* custom properties at runtime.
+$background-color: #0a2fc4 !default;
+$font-family: ("Courier New", Courier, Monaco, monospace) !default;
+$font-size: 14px !default;
+$font-color: #fff !default;

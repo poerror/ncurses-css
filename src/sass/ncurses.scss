@@ -1,131 +1,222 @@
-@import 'variables';
-@import 'reset';
-@import 'mixins';
+@forward 'variables';
+@use 'themes';
+@use 'reset';
+@use 'mixins' as *;
 
 .backtitle {
-  color: #68fdfe;
-  border-bottom: 1px solid #68fdfe;
+  color: var(--nc-backtitle);
+  border-bottom: 1px solid var(--nc-backtitle);
   margin: 10px 0;
 }
 
 .box {
-  color: #000000;
-  width: 300px;
+  box-sizing: border-box;
+  width: var(--nc-box-width);
+  max-width: 100%;
   margin: 0 auto;
   padding: 10px 5px;
-  background-color: #c7c7c7;
-  box-shadow: 15px 15px 0px #000000;
+  color: var(--nc-box-fg);
+  background-color: var(--nc-box-bg);
+  box-shadow: 15px 15px 0 var(--nc-shadow);
 
   .content {
+    @include raised;
     position: relative;
     padding: 10px;
-    border-top: 1px solid #ffffff;
-    border-right: 1px solid #000000;
-    border-bottom: 1px solid #000000;
-    border-left: 1px solid #ffffff;
 
     &::before {
-      @include border-top-right(-1px, -1px, #000);
+      @include corner-top-right(var(--nc-border-dark));
     }
 
     &::after {
-      @include border-bottom-left(-1px, -1px, #fff);
+      @include corner-bottom-left(var(--nc-border-light));
     }
-  } // .content
+  }
 
   .title {
     position: absolute;
     top: -8px;
     left: 50%;
     transform: translate(-50%, 0);
-    background-color: #c7c7c7;
-    color: #6a76fb;
+    background-color: var(--nc-box-bg);
+    color: var(--nc-title);
+    white-space: nowrap;
   }
 
   .buttons {
     position: relative;
     margin: 10px -10px 0;
     padding: 10px 10px 0;
-    border-top: 1px solid #fff;
+    border-top: 1px solid var(--nc-border-light);
     text-align: center;
 
     &::before {
-      @include border-top-right(-1px, -1px, #000);
+      @include corner-top-right(var(--nc-border-dark));
     }
 
     .btn {
-      color: #686868;
-
-      &:hover,
-      &.active {
-        background-color: #0a2fc4;
-        color: #ffffff;
-      }
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--nc-button-fg);
+      font: inherit;
+      cursor: pointer;
 
       &::before {
-        content: "\003c\0000a0";
+        content: "<\a0";
       }
 
       &::after {
-        content: "\0000a0\003e";
+        content: "\a0>";
       }
-    } // .btn
-  } // .buttons
 
-  ul.menu {
+      &:hover,
+      &.active,
+      &:focus-visible {
+        @include selected;
+        outline: none;
+      }
+    }
+
+    // Only one button is highlighted at a time once the keyboard takes over.
+    &:has(.btn:focus-visible) .btn.active:not(:focus-visible, :hover) {
+      background: none;
+      color: var(--nc-button-fg);
+    }
+  }
+
+  ul.menu,
+  ul.checklist,
+  ul.radiolist {
+    @include sunken;
     position: relative;
     list-style: none;
-    counter-reset: section;
+    margin: 14px 0;
     padding: 10px 5px;
-    border-bottom: 1px solid #ffffff;
-    border-left: 1px solid #000000;
-    border-top: 1px solid #000000;
-    border-right: 1px solid #ffffff;
-    margin-bottom: 70px;
 
     &::before {
-      @include border-top-right(-1px, -1px, #fff);
+      @include corner-top-right(var(--nc-border-light));
     }
 
     &::after {
-      @include border-bottom-left(-1px, -1px, #000);
+      @include corner-bottom-left(var(--nc-border-dark));
+    }
+  }
+
+  ul.menu {
+    counter-reset: section;
+
+    li {
+      display: flex;
+      gap: 1ch;
+      counter-increment: section;
+
+      &::before {
+        content: counter(section);
+        color: var(--nc-tag);
+      }
+    }
+
+    // Keep the labels aligned when the menu has ten or more items.
+    &:has(li:nth-child(10)) li::before {
+      min-width: 2ch;
     }
 
     li a {
-      margin-left: 20px;
-      color: #000000;
+      color: inherit;
     }
 
-    li.active a, li a:hover {
-      background-color: #0a2fc4;
-      color: #ffffff;
+    li.active a,
+    li a:hover,
+    li a:focus-visible {
+      @include selected;
+      outline: none;
     }
 
-    li::before {
-      position: absolute;
-      counter-increment: section;
-      content: counters(section,".") " ";
-      color: #c71e14;
+    li.active::before,
+    li:hover::before,
+    li:focus-within::before {
+      background-color: var(--nc-selected-bg);
+      color: var(--nc-selected-tag);
+    }
+  }
+
+  ul.checklist,
+  ul.radiolist {
+    label {
+      display: flex;
+      gap: 1ch;
+      cursor: pointer;
+
+      &:hover,
+      &:has(:focus-visible) {
+        @include selected;
+      }
     }
 
-    li.active::before, li:hover::before {
-      background-color: #0a2fc4;
-      color: #fd6f6b;
+    input {
+      appearance: none;
+      flex: none;
+      margin: 0;
+      color: inherit;
+      font: inherit;
+      outline: none;
     }
-  } // ul.menu
-} // .box
+  }
+
+  ul.checklist input {
+    &::before { content: "[\a0]"; }
+    &:checked::before { content: "[*]"; }
+  }
+
+  ul.radiolist input {
+    &::before { content: "(\a0)"; }
+    &:checked::before { content: "(*)"; }
+  }
+
+  // <div class="gauge" role="progressbar" aria-valuenow="42" style="--value: 42">
+  .gauge {
+    @include sunken;
+    --stop: calc(var(--value, 0) * 1%);
+    position: relative;
+    height: 1.5em;
+    margin: 10px 0;
+    line-height: 1.5em;
+    text-align: center;
+    background: linear-gradient(to right, var(--nc-selected-bg) var(--stop), transparent var(--stop));
+
+    &::after {
+      content: counter(gauge) "%";
+      counter-reset: gauge var(--value, 0);
+      display: block;
+      background: linear-gradient(to right, var(--nc-selected-fg) var(--stop), var(--nc-box-fg) var(--stop));
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
+  .textbox {
+    @include sunken;
+    max-height: 12em;
+    margin: 10px 0;
+    padding: 5px;
+    overflow: auto;
+    font: inherit;
+  }
+}
+
+dialog.box {
+  margin: auto;
+  border: 0;
+  overflow: visible;
+
+  &::backdrop {
+    background: none;
+  }
+}
 
 .input-group {
-  position: relative;
   margin-bottom: 10px;
-
-  &::before {
-    @include border-top-right(21.5px, 0px, #fff);
-  }
-
-  &::after {
-    @include border-bottom-left(0px, 0px, #000);
-  }
 
   label {
     display: inline-block;
@@ -133,17 +224,43 @@
     margin-bottom: 5px;
   }
 
-  input {
-    box-sizing : border-box;
+  input,
+  select,
+  textarea {
+    @include sunken;
+    box-sizing: border-box;
     width: 100%;
     height: 35px;
     padding: 1px 5px;
-    background-color: #c7c7c7;
-    border-top: 1px solid #000000;
-    border-right: 1px solid #ffffff;
-    border-bottom: 1px solid #ffffff;
-    border-left: 1px solid #000000;
-    font-family: $font-family;
-    font-size: $font-size;
+    border-radius: 0;
+    background-color: var(--nc-box-bg);
+    color: var(--nc-box-fg);
+    font: inherit;
+
+    &:focus-visible {
+      outline: 1px solid var(--nc-selected-bg);
+    }
+  }
+
+  textarea {
+    height: auto;
+    padding: 5px;
+  }
+}
+
+@media (forced-colors: active) {
+  .box {
+    border: 1px solid;
+
+    .btn:focus-visible,
+    ul a:focus-visible,
+    ul label:has(:focus-visible) {
+      outline: 2px solid Highlight !important;
+    }
+
+    .gauge::after {
+      background: none;
+      color: CanvasText;
+    }
   }
 }

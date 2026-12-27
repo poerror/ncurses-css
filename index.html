@@ -1,67 +1,141 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>ncurses-css</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ncurses-css: old-school dialog and menuconfig interfaces in CSS</title>
+    <meta name="description" content="Pure CSS that turns web pages into old-school ncurses, dialog and menuconfig style interfaces.">
     <link rel="stylesheet" href="dist/ncurses.css">
+    <style>
+      /* Demo page layout only */
+      .demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 45px 30px; align-items: start; max-width: 1100px; margin: 30px auto; }
+      .backtitle a { color: inherit; text-decoration: underline; }
+    </style>
   </head>
   <body>
-    <div class="container">
-      <header class="backtitle">
-        <h3>Back Title</h3>
-      </header>
+    <header class="backtitle">
+      <h1>ncurses-css - <a href="https://github.com/poerror/ncurses-css">github.com/poerror/ncurses-css</a></h1>
+    </header>
 
+    <main class="demo">
       <div class="box">
         <div class="content">
           <span class="title">msgbox</span>
           Hello world!
           <div class="buttons">
-            <a href="#" class="btn active">OK</a>
-          </div> <!-- .buttons -->
-        </div> <!-- .content -->
-      </div> <!-- .box -->
+            <button type="button" class="btn active" id="open">Open a modal</button>
+          </div>
+        </div>
+      </div>
 
-      <div class="box" style="margin-top: 50px;">
+      <div class="box">
         <div class="content">
           <span class="title">menu</span>
           <p>Please choose an option:</p>
           <ul class="menu">
-            <li class="active">
-              <a href="#" class="btn active">Add a record to DB</a>
-            </li>
-            <li>
-              <a href="#" class="btn">Delete a record from DB</a>
-            </li>
-            <li>
-              <a href="#" class="btn">Exit from this menu</a>
-            </li>
+            <li class="active"><a href="#">Add a record to DB</a></li>
+            <li><a href="#">Delete a record from DB</a></li>
+            <li><a href="#">Exit from this menu</a></li>
           </ul>
           <div class="buttons">
             <a href="#" class="btn active">OK</a>
             <a href="#" class="btn">Cancel</a>
-          </div> <!-- .buttons -->
-        </div> <!-- .content -->
-      </div>  <!-- .box -->
+          </div>
+        </div>
+      </div>
 
-      <div class="box" style="margin-top: 50px;">
+      <div class="box">
+        <div class="content">
+          <span class="title">radiolist</span>
+          <p>Color theme:</p>
+          <ul class="radiolist" id="themes">
+            <li><label><input type="radio" name="theme" value="" checked> classic</label></li>
+            <li><label><input type="radio" name="theme" value="blackbg"> blackbg</label></li>
+            <li><label><input type="radio" name="theme" value="mono"> mono</label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="content">
+          <span class="title">checklist</span>
+          <p>Kernel features:</p>
+          <ul class="checklist">
+            <li><label><input type="checkbox" checked> Loadable modules</label></li>
+            <li><label><input type="checkbox"> Virtualization</label></li>
+            <li><label><input type="checkbox" checked> Networking support</label></li>
+          </ul>
+          <div class="buttons">
+            <a href="#" class="btn active">Select</a>
+            <a href="#" class="btn">Exit</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
         <div class="content">
           <span class="title">inputbox</span>
           <div class="input-group">
-            <label for="someinput">Enter some text</label>
-            <input type="text" class="" id="someinput">
+            <label for="host">Hostname</label>
+            <input type="text" id="host" value="localhost">
           </div>
-
           <div class="input-group">
-            <label for="otherinput">Enter other text</label>
-            <input type="text" class="" id="otherinput">
+            <label for="fs">File system</label>
+            <select id="fs"><option>ext4</option><option>btrfs</option><option>xfs</option></select>
           </div>
-
           <div class="buttons">
             <a href="#" class="btn active">OK</a>
             <a href="#" class="btn">Cancel</a>
-          </div> <!-- .buttons -->
-        </div> <!-- .content -->
-      </div>  <!-- .box -->
-    </div> <!-- .container -->
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="content">
+          <span class="title">gauge</span>
+          <p>Installing packages...</p>
+          <div class="gauge" role="progressbar" aria-label="Installing packages" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100" style="--value: 52"></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="content">
+          <span class="title">textbox</span>
+<pre class="textbox" tabindex="0">This is free software. It comes
+without any warranty.
+
+Scroll this box to read more.
+
+  * no JavaScript
+  * no dependencies
+  * themed with CSS variables
+
+Class names from the first 2017
+version still work.
+
+-- end --</pre>
+        </div>
+      </div>
+    </main>
+
+    <dialog class="box" id="modal">
+      <form method="dialog" class="content">
+        <span class="title">yesno</span>
+        This is a native dialog element. Do you like it?
+        <div class="buttons">
+          <button class="btn active">Yes</button>
+          <button class="btn">No</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script>
+      document.getElementById('open').addEventListener('click', function () {
+        document.getElementById('modal').showModal();
+      });
+      document.getElementById('themes').addEventListener('change', function (event) {
+        document.documentElement.dataset.ncTheme = event.target.value;
+      });
+    </script>
   </body>
 </html>
