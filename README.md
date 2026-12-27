@@ -3,7 +3,7 @@
 Pure CSS that turns web pages into old-school text interfaces, in the style of
 [`dialog`](https://invisible-island.net/dialog/) and the Linux kernel's `menuconfig`.
 
-[**Live demo**](https://poerror.github.io/ncurses-css)
+[**Live demo**](https://poerror.github.io/ncurses-css) · [**menuconfig in the browser**](https://poerror.github.io/ncurses-css/examples/menuconfig.html)
 
 ![Dialog boxes styled with ncurses-css](docs/screenshot.png)
 

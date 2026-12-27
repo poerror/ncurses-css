@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>make menuconfig, in the browser - ncurses-css</title>
+    <meta name="description" content="A working replica of the Linux kernel's menuconfig, built with ncurses-css.">
+    <link rel="stylesheet" href="../dist/ncurses.css">
+    <link rel="stylesheet" href="menuconfig.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="backtitle">
+        <h1>.config - Linux/x86 Kernel Configuration</h1>
+        <a href="https://github.com/poerror/ncurses-css">ncurses-css</a>
+      </header>
+      <div id="path" aria-live="polite"></div>
+
+      <main class="box">
+        <div class="content">
+          <h2 class="title" id="menu-title"></h2>
+          <p class="help">Arrow keys navigate the menu. &lt;Enter&gt; selects submenus ---&gt; (or empty submenus ----). Highlighted letters are hotkeys. Pressing &lt;Y&gt; includes, &lt;N&gt; excludes, &lt;M&gt; modularizes features. Press &lt;Esc&gt; to exit, &lt;?&gt; for Help, &lt;/&gt; for Search. Legend: [*] built-in [ ] excluded &lt;M&gt; module &lt; &gt; module capable</p>
+          <div class="list">
+            <ul class="menu" id="menu" role="listbox" tabindex="0" aria-labelledby="menu-title"></ul>
+            <span class="more up" id="more-up" aria-hidden="true">^(-)</span>
+            <span class="more down" id="more-down" aria-hidden="true">v(+)</span>
+          </div>
+          <div class="buttons" id="buttons">
+            <button type="button" class="btn active" data-action="select">Select</button>
+            <button type="button" class="btn" data-action="exit">Exit</button>
+            <button type="button" class="btn" data-action="help">Help</button>
+            <button type="button" class="btn" data-action="save">Save</button>
+            <button type="button" class="btn" data-action="search">Search</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="shell" hidden>
+      <pre id="output"></pre>
+      <p>$ <button type="button" data-command="menuconfig">make menuconfig</button></p>
+      <p>$ <button type="button" data-command="build">make</button></p>
+    </div>
+
+    <script src="kconfig.js"></script>
+    <script src="menuconfig.js"></script>
+  </body>
+</html>

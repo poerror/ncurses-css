@@ -1,0 +1,199 @@
+/* Page layout only. Colors, boxes, buttons and lists come from ncurses-css. */
+:root {
+  --nc-font-size: 16px;
+  --nc-box-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.box .title {
+  top: 0;
+  margin: 0;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translate(-50%, -50%);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100dvh;
+  padding: 4px 34px 34px 12px;
+}
+
+#app .backtitle {
+  display: flex;
+  justify-content: space-between;
+  gap: 2ch;
+  margin: 0;
+}
+
+.backtitle h1 {
+  margin: 0;
+}
+
+.backtitle a {
+  color: inherit;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+#path {
+  min-height: 1.25em;
+  margin-bottom: 6px;
+  color: var(--nc-backtitle);
+}
+
+#app .box {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+#app .content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  margin-top: 10px;
+}
+
+.box .list ul.menu {
+  flex: 1;
+  margin: 0;
+  padding: 6px 5px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  outline: none;
+  user-select: none;
+}
+
+/* The options are not numbered, and the corners must not scroll with them. */
+.box .list ul.menu::before,
+.box .list ul.menu::after,
+.box .list ul.menu li::before {
+  content: none;
+}
+
+.box .list ul.menu li {
+  padding-left: max(0px, 50% - 36ch);
+}
+
+.box .list ul.menu li a {
+  padding-left: 4ch;
+  text-indent: -4ch;
+  white-space: pre-wrap;
+  cursor: pointer;
+}
+
+/* The highlight follows the pointer in script, so hover alone adds nothing. */
+.box .list ul.menu li:not(.active) a:hover {
+  background: none;
+  color: inherit;
+}
+
+.arrow {
+  white-space: pre;
+}
+
+.hotkey {
+  color: var(--nc-tag);
+}
+
+.active .hotkey {
+  color: var(--nc-selected-tag);
+}
+
+.more {
+  position: absolute;
+  left: 3ch;
+  padding: 0 2px;
+  background: var(--nc-box-bg);
+  color: var(--nc-title);
+  line-height: 1;
+}
+
+.more.up { top: -.5em; }
+.more.down { bottom: -.5em; }
+
+#app .buttons,
+dialog .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 3ch;
+}
+
+dialog.box {
+  --nc-box-width: 72ch;
+  max-width: calc(100vw - 40px);
+}
+
+dialog .message {
+  white-space: pre-wrap;
+}
+
+dialog .textbox {
+  max-height: 50dvh;
+  white-space: pre-wrap;
+}
+
+dialog ul.menu {
+  max-height: 45dvh;
+  overflow-y: auto;
+}
+
+#shell {
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 12px;
+  background: #000;
+  color: #c7c7c7;
+}
+
+#shell pre {
+  margin: 0 0 1em;
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+#shell button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#shell button:focus-visible {
+  outline: none;
+  background: #c7c7c7;
+  color: #000;
+}
+
+@media (max-width: 600px) {
+  :root { --nc-font-size: 14px; }
+  #app { padding: 4px 21px 21px 6px; }
+  .help { display: none; }
+  .box .list ul.menu li a { padding-block: 4px; }
+}
