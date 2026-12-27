@@ -1,0 +1,63 @@
+@use 'variables' as *;
+
+:root {
+  --nc-font-family: #{$font-family};
+  --nc-font-size: #{$font-size};
+  --nc-box-width: 310px;
+
+  --nc-screen-bg: #{$background-color};
+  --nc-screen-fg: #{$font-color};
+  --nc-backtitle: #68fdfe;
+
+  --nc-box-bg: #c7c7c7;
+  --nc-box-fg: #000;
+  --nc-title: #0a2fc4;
+  --nc-border-light: #fff;
+  --nc-border-dark: #000;
+  --nc-shadow: #000;
+
+  --nc-button-fg: #4a4a4a;
+  --nc-tag: #a00c06;
+  --nc-selected-bg: #0a2fc4;
+  --nc-selected-fg: #fff;
+  --nc-selected-tag: #ff9c98;
+}
+
+// Named after the colour themes of the Linux kernel's menuconfig.
+[data-nc-theme="blackbg"] {
+  --nc-screen-bg: #000;
+  --nc-screen-fg: #c7c7c7;
+  --nc-backtitle: #00c7c7;
+
+  --nc-box-bg: #000;
+  --nc-box-fg: #c7c7c7;
+  --nc-title: #ff6b63;
+  --nc-border-light: #686868;
+  --nc-border-dark: #686868;
+  --nc-shadow: transparent;
+
+  --nc-button-fg: #e5e510;
+  --nc-tag: #e5e510;
+  --nc-selected-bg: #a00c06;
+  --nc-selected-fg: #fff;
+  --nc-selected-tag: #e5e510;
+}
+
+[data-nc-theme="mono"] {
+  --nc-screen-bg: #000;
+  --nc-screen-fg: #c7c7c7;
+  --nc-backtitle: #fff;
+
+  --nc-box-bg: #000;
+  --nc-box-fg: #c7c7c7;
+  --nc-title: #fff;
+  --nc-border-light: #c7c7c7;
+  --nc-border-dark: #c7c7c7;
+  --nc-shadow: transparent;
+
+  --nc-button-fg: #c7c7c7;
+  --nc-tag: #fff;
+  --nc-selected-bg: #c7c7c7;
+  --nc-selected-fg: #000;
+  --nc-selected-tag: #000;
+}

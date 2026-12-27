@@ -1,12 +1,12 @@
 body {
-  background-color: $background-color;
-  color: $font-color;
-  font-family: $font-family;
-  font-size: $font-size;
+  background-color: var(--nc-screen-bg);
+  color: var(--nc-screen-fg);
+  font-family: var(--nc-font-family);
+  font-size: var(--nc-font-size);
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-size: $font-size;
+  font-size: var(--nc-font-size);
   font-weight: normal;
 }
 
